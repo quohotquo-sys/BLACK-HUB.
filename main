@@ -1,0 +1,101 @@
+
+-- BLACK HUB | THE STRONGEST BATTLEGROUNDS
+-- Version 1.0
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+
+local Config = {
+    AutoCombo = false,
+    AutoTech = false,
+    ESP = false,
+    Aimlock = false
+}
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "BLACK_HUB"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("CoreGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 280, 0, 310)
+main.Position = UDim2.new(0.5, -140, 0.5, -155)
+main.BackgroundColor3 = Color3.fromRGB(15,15,15)
+main.Active = true
+main.Draggable = true
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius =
+    UDim.new(0,12)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(130,0,0)
+stroke.Thickness = 2
+stroke.Parent = main
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,45)
+title.BackgroundTransparency = 1
+title.Text = "BLACK HUB"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextSize = 24
+title.Font = Enum.Font.GothamBold
+title.Parent = main
+
+local function makeButton(name, y, callback)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(0,240,0,42)
+    button.Position = UDim2.new(0,20,0,y)
+    button.BackgroundColor3 = Color3.fromRGB(35,35,35)
+    button.TextColor3 = Color3.new(1,1,1)
+    button.TextSize = 15
+    button.Font = Enum.Font.GothamBold
+    button.Text = name .. " : OFF"
+    button.Parent = main
+
+    Instance.new("UICorner",button).CornerRadius =
+        UDim.new(0,8)
+
+    local enabled = false
+
+    button.MouseButton1Click:Connect(function()
+        enabled = not enabled
+        button.Text = name .. (enabled and " : ON" or " : OFF")
+        button.BackgroundColor3 = enabled
+            and Color3.fromRGB(100,0,0)
+            or Color3.fromRGB(35,35,35)
+
+        callback(enabled)
+    end)
+end
+
+makeButton("AUTO COMBO",60,function(v)
+    Config.AutoCombo = v
+end)
+
+makeButton("AUTO TECH",110,function(v)
+    Config.AutoTech = v
+end)
+
+makeButton("ESP",160,function(v)
+    Config.ESP = v
+end)
+
+makeButton("AIMLOCK",210,function(v)
+    Config.Aimlock = v
+end)
+
+local close = Instance.new("TextButton")
+close.Size = UDim2.new(0,30,0,30)
+close.Position = UDim2.new(1,-35,0,7)
+close.Text = "X"
+close.TextColor3 = Color3.new(1,1,1)
+close.BackgroundColor3 = Color3.fromRGB(100,0,0)
+close.Parent = main
+
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+print("BLACK HUB loaded!")
